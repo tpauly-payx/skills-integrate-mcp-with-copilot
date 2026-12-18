@@ -15,31 +15,43 @@
     <main>
       <section id="activities-container">
         <h3>Available Activities</h3>
-        <div id="activities-list">
+        <div id="activities-list" class="activity-grid" aria-busy="true">
           <!-- Activities will be loaded here -->
           <p>Loading activities...</p>
         </div>
       </section>
-
-      <section id="signup-container">
-        <h3>Sign Up for an Activity</h3>
-        <form id="signup-form">
-          <div class="form-group">
-            <label for="email">Student Email:</label>
-            <input type="email" id="email" required placeholder="your-email@mergington.edu" />
-          </div>
-          <div class="form-group">
-            <label for="activity">Select Activity:</label>
-            <select id="activity" required>
-              <option value="">-- Select an activity --</option>
-              <!-- Activity options will be loaded here -->
-            </select>
-          </div>
-          <button type="submit">Sign Up</button>
-        </form>
-        <div id="message" class="hidden"></div>
-      </section>
+      <div id="message" class="message hidden" role="status" aria-live="polite"></div>
     </main>
+
+    <dialog id="signup-dialog" aria-labelledby="signup-dialog-title">
+      <form id="signup-form">
+        <div class="dialog-heading">
+          <div>
+            <h2 id="signup-dialog-title">Register a student</h2>
+            <p id="signup-activity-name"></p>
+          </div>
+          <button type="button" class="icon-button" id="close-signup" aria-label="Close dialog">
+            &times;
+          </button>
+        </div>
+        <div class="form-group">
+          <label for="email">Student email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            placeholder="student@mergington.edu"
+          />
+        </div>
+        <div id="dialog-message" class="message hidden" role="alert"></div>
+        <div class="dialog-actions">
+          <button type="button" class="button-secondary" id="cancel-signup">Cancel</button>
+          <button type="submit">Register student</button>
+        </div>
+      </form>
+    </dialog>
 
     <footer>
       <p>&copy; 2026 Mergington High School</p>
